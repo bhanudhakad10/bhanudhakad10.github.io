@@ -1,20 +1,290 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Privacy Policy</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap">
-<h1>Privacy Policy</h1><p class="muted">Last updated: <span id="date"></span></p>
-<p>This privacy policy applies to the Android apps (<b class="apps">our apps</b>) made by <b class="dev">the developer</b> ("we"). Our apps are free games.</p>
-<h2>Information we collect</h2>
-<p>We do not ask for your name, email, phone number or any account. Your game progress (levels, coins, settings) is saved only on your device.</p>
-<h2>Advertising (Google AdMob)</h2>
-<p>Our apps show ads from Google AdMob. Google may collect and use information such as your device's advertising ID, IP address, approximate location, device information and how you interact with ads, to show ads, measure them and prevent fraud. Learn more: <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a>. You can reset or delete your advertising ID or opt out of personalised ads in your Android settings (Settings &gt; Google &gt; Ads / Privacy &gt; Ads). Users in the EEA, UK and Switzerland are asked for consent before personalised ads are shown.</p>
-<h2>Third-party services</h2><ul><li><a href="https://policies.google.com/privacy">Google Play Services</a></li><li><a href="https://support.google.com/admob/answer/6128543">Google AdMob</a></li></ul>
-<h2>Children</h2><p>Our apps are not directed at children under 13, and we do not knowingly collect personal information from children.</p>
-<h2>Data deletion</h2><p>All game data is stored on your device. Uninstalling the app deletes it. For any question, email us and we will reply.</p>
-<h2>Changes</h2><p>We may update this policy. Changes are posted on this page.</p>
-<h2>Contact</h2><p>Email: <a class="mail" href="#">email</a></p>
-<p><a href="index.html">Back</a></p></div>
-<script>
-document.getElementById('date').textContent=new Date(document.lastModified).toISOString().slice(0,10);
-fetch('site.json').then(r=>r.json()).then(s=>{document.querySelectorAll('.dev').forEach(e=>e.textContent=s.developerName);
-document.querySelectorAll('.apps').forEach(e=>e.textContent=s.apps.map(a=>a.name).join(', '));
-document.querySelectorAll('.mail').forEach(e=>{e.textContent=s.email;e.href='mailto:'+s.email})});
-</script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0E1330" />
+    <title>Privacy Policy — Color Sort Mania</title>
+    <style>
+      :root {
+        --bg-top: #0e1330;
+        --bg-mid: #161d46;
+        --card-bg: rgba(20, 26, 64, 0.9);
+        --card-border: rgba(255, 255, 255, 0.14);
+        --text: #f8fafc;
+        --muted: #cbd5e1;
+        --accent: #22d3ee;
+        --gold: #ffd60a;
+        --mint: #2ee59d;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 100%);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        line-height: 1.65;
+        min-height: 100vh;
+      }
+
+      .wrap {
+        max-width: 820px;
+        margin: 0 auto;
+        padding: 28px 18px 56px;
+      }
+
+      .hero {
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 22px;
+        padding: 26px 24px;
+        margin-bottom: 20px;
+        box-shadow: 0 14px 32px rgba(4, 7, 24, 0.42);
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        background: rgba(34, 211, 238, 0.14);
+        border: 1px solid rgba(34, 211, 238, 0.38);
+        color: var(--accent);
+      }
+
+      h1 {
+        margin: 12px 0 6px;
+        font-size: clamp(1.6rem, 4vw, 2.2rem);
+        font-weight: 900;
+        letter-spacing: -0.02em;
+        color: #ffffff;
+      }
+
+      .meta {
+        margin: 0;
+        font-size: 0.92rem;
+        color: var(--muted);
+      }
+
+      .meta strong {
+        color: var(--gold);
+      }
+
+      section {
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 20px;
+        padding: 22px 24px;
+        margin-bottom: 16px;
+      }
+
+      h2 {
+        margin: 0 0 10px;
+        font-size: 1.15rem;
+        font-weight: 800;
+        color: var(--gold);
+      }
+
+      p {
+        margin: 0 0 10px;
+        color: var(--muted);
+        font-size: 0.96rem;
+      }
+
+      p:last-child {
+        margin-bottom: 0;
+      }
+
+      ul {
+        margin: 8px 0 0;
+        padding-left: 20px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      li {
+        margin-bottom: 7px;
+      }
+
+      li strong {
+        color: #ffffff;
+      }
+
+      code {
+        background: rgba(255, 255, 255, 0.09);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        padding: 1px 6px;
+        border-radius: 6px;
+        font-size: 0.88em;
+        color: var(--mint);
+      }
+
+      a {
+        color: var(--accent);
+        text-decoration: underline;
+      }
+
+      .actions {
+        margin-top: 22px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 46px;
+        padding: 10px 20px;
+        border-radius: 999px;
+        background: linear-gradient(180deg, #2ee59d 0%, #17b978 100%);
+        color: #062519;
+        font-weight: 900;
+        font-size: 0.95rem;
+        text-decoration: none;
+        box-shadow: 0 4px 0 #0f8a59;
+      }
+
+      footer {
+        text-align: center;
+        margin-top: 26px;
+        font-size: 0.84rem;
+        color: rgba(255, 255, 255, 0.5);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="hero">
+        <span class="badge">Privacy Policy</span>
+        <h1>Color Sort Mania</h1>
+        <p class="meta">
+          <strong>App Version:</strong> 1.0.0 &nbsp;|&nbsp;
+          <strong>Last Updated:</strong> <time id="last-updated">December 8, 2026</time>
+        </p>
+      </header>
+
+      <section>
+        <h2>1. Overview</h2>
+        <p>
+          <strong>Color Sort Mania</strong> is an offline-first puzzle game. We respect your privacy and designed the
+          game so you can play all four modes (Classic Ball Sort, Water Sort, Mystery Sort, and Time Rush) without
+          creating an account, signing in, or sharing personal details.
+        </p>
+      </section>
+
+      <section>
+        <h2>2. Information We Do Not Collect</h2>
+        <p>We do not collect, store on external servers, sell, or share personal information, including:</p>
+        <ul>
+          <li>Names, email addresses, phone numbers, or user account credentials</li>
+          <li>Precise or approximate GPS location</li>
+          <li>Contacts, photos, camera, microphone, or file storage</li>
+          <li>First-party behavioral analytics, session recordings, or tracking cookies</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>3. Local Game Data Stored on Your Device</h2>
+        <p>
+          To preserve your progress offline, Color Sort Mania stores game state strictly locally in your device's
+          browser/WebView storage under the key <code>csm_save_v1</code>. This data never leaves your device unless
+          backed up by your operating system:
+        </p>
+        <ul>
+          <li><strong>Puzzle Progress:</strong> Current levels, star ratings, and preferred game mode.</li>
+          <li><strong>Coins, Skins &amp; Boosters:</strong> Virtual coin balance, unlocked/equipped visual skins (12 skins across 4 modes), and booster counts (Undos, Smart Hints, Mystery Reveals, Extra Tubes, and Time Freeze +15s).</li>
+          <li><strong>Daily Reward &amp; Lucky Spin Wheel:</strong> Last Daily Reward date, last Lucky Spin free-spin date, daily extra ad-spin counter (up to 3/day), pending mid-spin reward recovery data, and rewarded-ad unlock progress.</li>
+          <li><strong>Preferences &amp; Accessibility:</strong> Sound Effects, Ambient Music, Vibration/Haptics, and Color-Blind Symbols toggles.</li>
+          <li><strong>Session Gameplay State:</strong> The 5-lives counter per level attempt is kept in temporary in-memory session state only.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>4. Device Features, Audio &amp; Accessibility</h2>
+        <ul>
+          <li><strong>Web Audio API:</strong> All sound effects (pops, liquid pours, combo chimes, switch ticks, and Lucky Spin sounds) and optional ambient music are generated offline on your device using the browser Web Audio API without downloading external audio files.</li>
+          <li><strong>Vibration / Haptics:</strong> Optional tactile feedback (via <code>navigator.vibrate</code>) runs only on supported devices and can be turned off anytime in <strong>Settings &gt; Vibration</strong>.</li>
+          <li><strong>Reduced Motion:</strong> The game automatically detects your device's <code>prefers-reduced-motion</code> setting to shorten transitions and reduce motion effects.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>5. Advertising (Google AdMob)</h2>
+        <p>
+          When running inside the mobile app wrapper with ads enabled, Color Sort Mania uses
+          <strong>Google AdMob</strong> (via the native <code>GameBridge</code>) to display banner ads, occasional
+          interstitial ads, and optional rewarded video ads (such as refilling 5 lives, claiming extra Lucky Spin turns,
+          doubling/tripling coin rewards, or unlocking boosters and skins).
+        </p>
+        <p>
+          Google AdMob may automatically process limited technical signals (such as device type, OS version, Advertising
+          ID, coarse IP-based region, ad impressions/clicks, and diagnostic logs) to serve and measure ads in accordance
+          with <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>.
+          You can reset or limit ad personalization anytime in your device settings (for example, Android
+          <strong>Settings &gt; Google &gt; Ads</strong>).
+        </p>
+      </section>
+
+      <section>
+        <h2>6. Children's Privacy</h2>
+        <p>
+          Color Sort Mania does not knowingly collect personal information from children under 13 (or the applicable
+          minimum age in your region). If you believe personal data was unintentionally shared via third-party ad
+          services, please contact us so we can help address it.
+        </p>
+      </section>
+
+      <section>
+        <h2>7. Your Choices &amp; Deleting Local Data</h2>
+        <p>You stay in full control of your local data:</p>
+        <ul>
+          <li>Open <strong>Settings &gt; Reset All Progress</strong> inside the game to immediately erase all saved levels, stars, coins, skins, boosters, and Lucky Spin records.</li>
+          <li>You can also clear app/site storage in your device settings or uninstall the app to remove all locally stored data.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>8. Changes to This Policy &amp; Contact</h2>
+        <p>
+          With every app or compliance update, we review this Privacy Policy and update the
+          <strong>Last Updated</strong> date shown at the top of this page to reflect any changes.
+        </p>
+        <p>
+          If you have questions about this Privacy Policy, please contact the developer at
+          <a href="mailto:support@colorsortmania.app">support@colorsortmania.app</a>.
+        </p>
+      </section>
+
+      <div class="actions">
+        <a class="back-btn" href="./">Back to Color Sort Mania</a>
+      </div>
+
+      <footer>
+        Color Sort Mania &middot; Offline Puzzle Game &middot; Version 1.0.0
+      </footer>
+    </main>
+    <script>
+      (function () {
+        var el = document.getElementById('last-updated');
+        if (!el) return;
+        var today = new Date();
+        el.textContent = today.toLocaleDateString('en-US', {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric',
+        });
+      })();
+    </script>
+  </body>
+</html>
